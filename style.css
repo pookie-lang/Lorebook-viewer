@@ -1,0 +1,422 @@
+/* ── World Info Viewer — style.css ────────────────────────────────────────── */
+
+/* Overlay backdrop */
+.wi-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+/* Main panel */
+.wi-panel {
+    background: var(--SmartThemeBodyColor, #1e1e2e);
+    border: 1px solid var(--SmartThemeBorderColor, #444);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: inherit;
+    color: var(--SmartThemeBodyTextColor, #cdd6f4);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+/* Header */
+.wi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, #444);
+    flex-shrink: 0;
+}
+
+.wi-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.wi-header-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.wi-icon-btn {
+    background: none;
+    border: 1px solid var(--SmartThemeBorderColor, #444);
+    border-radius: 6px;
+    color: var(--SmartThemeBodyTextColor, #cdd6f4);
+    cursor: pointer;
+    padding: 4px 9px;
+    font-size: 14px;
+    line-height: 1;
+    transition: background 0.15s;
+}
+
+.wi-icon-btn:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* Tabs */
+.wi-tabs {
+    display: flex;
+    gap: 2px;
+    padding: 8px 12px 0;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, #444);
+    flex-shrink: 0;
+}
+
+.wi-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 6px 14px 8px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--SmartThemeBodyTextColor, #aaa);
+    margin-bottom: -1px;
+    border-radius: 4px 4px 0 0;
+    transition: color 0.15s;
+}
+
+.wi-tab.active {
+    color: var(--SmartThemeBodyTextColor, #cdd6f4);
+    border-bottom-color: #7f77dd;
+    font-weight: 600;
+}
+
+.wi-tab:hover:not(.active) {
+    background: rgba(255,255,255,0.06);
+    color: var(--SmartThemeBodyTextColor, #cdd6f4);
+}
+
+/* Tab panels */
+.wi-tab-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Stats row */
+.wi-stats {
+    display: flex;
+    gap: 12px;
+    padding: 10px 14px;
+    font-size: 12px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, #333);
+}
+
+.wi-stat { opacity: 0.8; }
+.wi-stat-on strong { color: #a6e3a1; }
+.wi-stat-off strong { color: #888; }
+.wi-stat-global strong { color: #cba6f7; }
+
+/* Toolbar */
+.wi-toolbar {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, #333);
+}
+
+.wi-toolbar input,
+.wi-toolbar select {
+    background: var(--SmartThemeBodyColor, #181825);
+    border: 1px solid var(--SmartThemeBorderColor, #444);
+    border-radius: 6px;
+    color: var(--SmartThemeBodyTextColor, #cdd6f4);
+    font-size: 12px;
+    padding: 5px 8px;
+    outline: none;
+}
+
+.wi-toolbar input {
+    flex: 1;
+    min-width: 140px;
+}
+
+.wi-toolbar input:focus,
+.wi-toolbar select:focus {
+    border-color: #7f77dd;
+}
+
+.wi-count {
+    font-size: 11px;
+    opacity: 0.6;
+    white-space: nowrap;
+}
+
+/* Entry list */
+.wi-entry-list {
+    overflow-y: auto;
+    flex: 1;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.wi-empty {
+    text-align: center;
+    opacity: 0.5;
+    font-size: 13px;
+    padding: 3rem 0;
+}
+
+/* Entry card */
+.wi-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--SmartThemeBorderColor, #3a3a4a);
+    border-radius: 8px;
+    transition: border-color 0.15s;
+    overflow: hidden;
+}
+
+.wi-card:hover {
+    border-color: rgba(127,119,221,0.4);
+}
+
+.wi-card.wi-card-exp {
+    border-color: rgba(127,119,221,0.7);
+}
+
+.wi-card-head {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 12px;
+    cursor: pointer;
+    gap: 8px;
+}
+
+.wi-card-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.wi-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wi-dis-label {
+    font-size: 11px;
+    opacity: 0.5;
+    font-weight: 400;
+}
+
+.wi-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 5px;
+}
+
+.wi-badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.wi-badge-depth {
+    background: rgba(255,255,255,0.08);
+    color: #cdd6f4;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.wi-badge-enabled {
+    background: rgba(166,227,161,0.15);
+    color: #a6e3a1;
+    border: 1px solid rgba(166,227,161,0.3);
+}
+
+.wi-kws {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 2px;
+}
+
+.wi-kw {
+    display: inline-block;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 10px;
+    color: var(--SmartThemeBodyTextColor, #bac2de);
+}
+
+.wi-no-kw {
+    font-size: 11px;
+    opacity: 0.4;
+    font-style: italic;
+}
+
+.wi-chevron {
+    font-size: 10px;
+    opacity: 0.5;
+    padding-top: 2px;
+    flex-shrink: 0;
+}
+
+/* Expanded entry body */
+.wi-body {
+    border-top: 1px solid var(--SmartThemeBorderColor, #3a3a4a);
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    max-height: 220px;
+    overflow-y: auto;
+    opacity: 0.85;
+    word-break: break-word;
+}
+
+/* Reference tab */
+.wi-ref-content {
+    overflow-y: auto;
+    flex: 1;
+    padding: 14px 16px;
+}
+
+.wi-ref-section {
+    margin-bottom: 24px;
+}
+
+.wi-ref-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, #444);
+}
+
+.wi-ref-section p {
+    font-size: 12px;
+    opacity: 0.75;
+    line-height: 1.65;
+    margin-bottom: 10px;
+}
+
+.wi-ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px;
+}
+
+.wi-ref-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--SmartThemeBorderColor, #3a3a4a);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.wi-ref-title {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.wi-ref-card p {
+    font-size: 11px;
+    margin: 0;
+    opacity: 0.65;
+}
+
+/* Depth scale */
+.wi-depth-scale {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.wi-depth-block {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.wi-depth-old {
+    background: rgba(127,119,221,0.15);
+    border-color: rgba(127,119,221,0.3);
+    color: #cba6f7;
+}
+
+.wi-depth-new {
+    background: rgba(166,227,161,0.15);
+    border-color: rgba(166,227,161,0.3);
+    color: #a6e3a1;
+}
+
+.wi-depth-arrow {
+    opacity: 0.4;
+    font-size: 11px;
+}
+
+/* Extension button in ST Extensions panel */
+.wi-ext-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: rgba(127,119,221,0.12);
+    border: 1px solid rgba(127,119,221,0.35);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: #cba6f7;
+    transition: background 0.15s;
+}
+
+.wi-ext-btn:hover {
+    background: rgba(127,119,221,0.22);
+}
+
+/* Floating fallback button */
+#wi-float-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    z-index: 9998;
+    background: var(--SmartThemeBodyColor, #1e1e2e);
+    border: 1px solid rgba(127,119,221,0.5);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    transition: transform 0.15s;
+}
+
+#wi-float-btn:hover {
+    transform: scale(1.08);
+}
